@@ -4,7 +4,7 @@
         {
             "slug": "sample-bear",
             "name": "Sample bear",
-            "perFoot": 60,
+            "perFoot": 65,
             "min": 1,
             "max": 5,
             "sign": "optional",
@@ -35,9 +35,18 @@
     "eagleWhite": 20,
     "shipNote": "Shipping per carving, by height (each ships in its own box). SAMPLE prices: replace with the carver's own, or set shipByHeight to [] and shipMaxFeet to 0 if they do not ship.",
     "shipByHeight": [
-        { "upTo": 1, "price": 25 },
-        { "upTo": 1.5, "price": 35 },
-        { "upTo": 2, "price": 50 }
+        {
+            "upTo": 1,
+            "price": 25
+        },
+        {
+            "upTo": 1.5,
+            "price": 35
+        },
+        {
+            "upTo": 2,
+            "price": 50
+        }
     ],
     "shipMaxFeet": 2,
     "readyDays": 14,
