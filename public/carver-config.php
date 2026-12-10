@@ -139,7 +139,7 @@ if (!defined('CARVER')) define('CARVER', [
         'mode' => 'pull',
         'githubRepo' => 'mzungume12325-cell/sawdust-demo',
         'branch' => 'main',
-        'deployKeySha256' => '',
+        'deployKeySha256' => '2a4144f30ae774907cc28579d27364ece91ded059ac5a6889b349d3cbab928f9',
     ],
     'url' => 'https://demo.sawdustsites.com',
 ]);
