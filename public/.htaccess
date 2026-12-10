@@ -1,0 +1,41 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.demo\.sawdustsites\.com$ [NC]
+RewriteRule ^ https://demo.sawdustsites.com%{REQUEST_URI} [L,R=301]
+
+RewriteRule ^carvings/?$ /custom/ [R=301,L]
+
+# Next.js asks for /gallery/__next.gallery.__PAGE__.txt when preloading a page,
+# but the static export writes it as /gallery/__next.gallery/__PAGE__.txt.
+RewriteRule ^(.*)__next\.(.+)\.__PAGE__\.txt$ /$1__next.$2/__PAGE__.txt [L]
+</IfModule>
+
+# Point AI tools at the plain-text site summary.
+<IfModule mod_headers.c>
+<FilesMatch "^index\.html$">
+Header set Link "</llms.txt>; rel=alternate; type=text/plain"
+</FilesMatch>
+</IfModule>
+
+# Let browsers keep files: code and fonts have unique names per build, so a year is safe;
+# photos 30 days (give a replaced photo a new file name if it must show at once).
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|jpg|jpeg|png|ico|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
+
+# album.php / facebook.php keep their cache files here only if the folder above is not writable.
+<FilesMatch "^\.lcc-.*\.json$">
+Require all denied
+</FilesMatch>

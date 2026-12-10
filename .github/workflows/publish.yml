@@ -1,0 +1,48 @@
+# Rebuilds the site and puts it live when public/carvings.json, an editor photo or an article changes on main: in
+# editor push mode the phone editor commits those itself; in pull mode (the default) pull-edits.yml does its own
+# build and deploy, and this runs for changes pushed by hand. It builds the site and sends it to the
+# server, which unpacks it (public/edit-api.php, action=deploy). If the tests or the build fail, the live site
+# is left exactly as it was.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/carvings.json"
+      - "photo-sources/editor/**"
+      - "content/blog/**"
+  workflow_dispatch:
+
+# One publish at a time. A newer save waits for the running one instead of cutting it off mid-upload.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Zip the built site
+        run: cd out && zip -qr ../site.zip .
+      - name: Send it to the server
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          curl --fail-with-body -sS -X POST \
+            -H "X-Deploy-Key: $DEPLOY_KEY" \
+            -F "sha=$GITHUB_SHA" \
+            -F "site=@site.zip" \
+            "https://demo.sawdustsites.com/edit-api.php?action=deploy"

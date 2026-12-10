@@ -1,0 +1,136 @@
+# Phone editor, pull mode (carver.config.json "editor.mode": "pull"). The website keeps the owner's saved changes in
+# an outbox on the server; it has no GitHub key. Every 10 minutes this asks the server whether anything is waiting
+# (cheap: no checkout, no npm). If so it writes the changes into the repository (only public/carvings.json,
+# photo-sources/editor/** and content/blog/**, checked by scripts/apply-outbox.mjs), commits them to the branch,
+# tests and builds the site and sends it to the server exactly like publish.yml, and only then tells the server
+# the changes are live (action=ack), which removes them from the outbox.
+# If the tests or the build fail, nothing is deployed or acknowledged: the commit stays on the branch to be fixed,
+# and the next run tries again (the changes are still in the outbox).
+# Secret: DEPLOY_KEY (its sha256 is editor.deployKeySha256). Pushing uses this workflow's own GITHUB_TOKEN.
+# The address and the schedule are written by scripts/apply-config.mjs from carver.config.json: the schedule is
+# there only for a real site with the editor on in pull mode, otherwise this runs only when started by hand.
+name: Phone editor changes
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+env:
+  API: "https://demo.sawdustsites.com/edit-api.php"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      pending: ${{ steps.peek.outputs.pending }}
+    steps:
+      - name: Anything waiting on the website?
+        id: peek
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::warning::The DEPLOY_KEY secret is not set, so the website's changes cannot be fetched."
+            echo "pending=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          code=$(curl -sS -o peek.json -w '%{http_code}' --max-time 30 -H "X-Deploy-Key: $DEPLOY_KEY" "$API?action=outbox&peek=1") || code=000
+          case "$code" in
+            200) ;;
+            403|429) echo "::error::The website refused the deploy key ($code). Check that editor.deployKeySha256 is the sha256 of DEPLOY_KEY and that the site is deployed."; cat peek.json; exit 1 ;;
+            404) echo "::warning::The website's editor is off or not deployed yet (404)."; echo "pending=no" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            *) echo "::warning::The website did not answer properly ($code). The next run tries again."; echo "pending=no" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          id=$(jq -r '.id // empty' peek.json)
+          if [ -n "$id" ]; then
+            echo "Waiting on the website: $(jq -r '.pending' peek.json) change(s), up to number $id."
+            echo "pending=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing waiting."
+            echo "pending=no" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: check
+    if: needs.check.outputs.pending == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    # One deploy at a time, shared with publish.yml.
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Fetch the waiting changes
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          dir="$RUNNER_TEMP/outbox"
+          mkdir -p "$dir"
+          after=""
+          for n in $(seq 1 50); do
+            curl --fail-with-body -sS --max-time 120 -H "X-Deploy-Key: $DEPLOY_KEY" \
+              "$API?action=outbox${after:+&after=$after}" -o "$dir/page-$n.json"
+            id=$(jq -r '.id // empty' "$dir/page-$n.json")
+            [ -n "$id" ] || break
+            after=$id
+            [ "$(jq -r '.more' "$dir/page-$n.json")" = "true" ] || break
+          done
+
+      - name: Put them in the repository and push
+        id: commit
+        run: |
+          node scripts/apply-outbox.mjs "$RUNNER_TEMP/outbox" > "$RUNNER_TEMP/applied.json"
+          id=$(jq -r '.id // empty' "$RUNNER_TEMP/applied.json")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          if [ -z "$id" ]; then echo "Nothing waiting any more."; exit 0; fi
+          jq -r '.files[]' "$RUNNER_TEMP/applied.json" > "$RUNNER_TEMP/files.txt"
+          git add -- $(cat "$RUNNER_TEMP/files.txt")
+          if git diff --cached --quiet; then
+            echo "Already in the repository (an earlier run committed it but did not finish)."
+          else
+            jq -r '.message' "$RUNNER_TEMP/applied.json" > "$RUNNER_TEMP/message.txt"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -F "$RUNNER_TEMP/message.txt"
+            git push origin "HEAD:$GITHUB_REF_NAME" || { git pull -q --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; }
+          fi
+          git log -1 --format='%H %s'
+
+      - if: steps.commit.outputs.id != ''
+        run: npm ci
+      - if: steps.commit.outputs.id != ''
+        run: npm test
+      - if: steps.commit.outputs.id != ''
+        run: npm run build
+      - name: Zip the built site
+        if: steps.commit.outputs.id != ''
+        run: cd out && zip -qr ../site.zip .
+      - name: Send it to the server
+        if: steps.commit.outputs.id != ''
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          curl --fail-with-body -sS -X POST \
+            -H "X-Deploy-Key: $DEPLOY_KEY" \
+            -F "sha=$(git rev-parse HEAD)" \
+            -F "site=@site.zip" \
+            "$API?action=deploy"
+      - name: Tell the website the changes are live
+        if: steps.commit.outputs.id != ''
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          ID: ${{ steps.commit.outputs.id }}
+        run: |
+          curl --fail-with-body -sS -X POST -H "X-Deploy-Key: $DEPLOY_KEY" -d "id=$ID" "$API?action=ack"

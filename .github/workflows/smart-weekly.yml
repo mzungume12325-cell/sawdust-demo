@@ -1,0 +1,34 @@
+# The weekly website helper. Every Monday morning it writes a draft for the owner (one local article, a Facebook
+# post, a visit report, a tip, and a description for any new carving) and leaves it in the editor (/edit/).
+# Nothing reaches the website until the owner approves it there. See scripts/smart-weekly.mjs.
+# It needs the ANTHROPIC_API_KEY secret (the owner's Claude API key). Without it the job does nothing.
+name: Weekly helper
+
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Mondays 13:00 UTC = 7 am Central in winter, 8 am in summer
+  workflow_dispatch:
+
+concurrency:
+  group: smart-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Write this week's draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: node scripts/smart-weekly.mjs

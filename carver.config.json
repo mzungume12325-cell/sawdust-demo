@@ -1,0 +1,269 @@
+{
+  "_readme": "The ONE file to fill in for a new carver. Everything here is a clearly fake sample: replace every value before going live (README.md explains each field). Words in {curly braces} are filled in from other settings: {name} {owner} {town} {state} {stateName} {location} {phone} {email} {travelHours} {areaShort}. Never make up reviews, customers, numbers or stories: leave a field empty instead.",
+  "business": {
+    "name": "Sample Carver (Sawdust Sites demo)",
+    "emailName": "Sample Carver",
+    "owner": "Sam",
+    "tagline": "Custom chainsaw carvings and signs.",
+    "description": "Custom chainsaw carving in Your Town, ST: carved signs, on-site sculptures, and pieces for homes and businesses. Free estimates.",
+    "yearsCarving": "",
+    "priceRange": "$$"
+  },
+  "location": {
+    "town": "Your Town",
+    "state": "ST",
+    "stateName": "Your State",
+    "country": "US",
+    "latitude": 39.8283,
+    "longitude": -98.5795,
+    "timezone": "America/Chicago"
+  },
+  "contact": {
+    "phone": "555-0100",
+    "email": "hello@sawdustsites.com"
+  },
+  "domain": "demo.sawdustsites.com",
+  "links": {
+    "facebook": "https://www.facebook.com/lucachainsawcarving",
+    "facebookShare": "",
+    "youtube": "",
+    "etsy": "",
+    "googlePhotosAlbum": "https://photos.app.goo.gl/9UfuEtARecLU8bXE9",
+    "googleReviews": "",
+    "venmo": ""
+  },
+  "theme": "rustic",
+  "pages": {
+    "signs": true,
+    "onSite": true,
+    "gift": true,
+    "blog": true,
+    "editor": true
+  },
+  "travel": {
+    "hours": "2 hours",
+    "hoursShort": "2 hrs",
+    "radiusMiles": 100,
+    "serviceAreaLine": "Based in Your Town, Your State. On-site carving within about 2 hours.",
+    "areaShort": "Your Town and the towns around it",
+    "areaLong": "Your Town and the towns around it",
+    "areaServed": [
+      "Your Town, Your State"
+    ],
+    "states": [
+      "Your State"
+    ],
+    "cities": [
+      "Your Town, ST",
+      "Next Town, ST"
+    ],
+    "homeCities": [
+      "Your Town",
+      "Next Town"
+    ],
+    "bidTownExample": "e.g. Your Town, ST"
+  },
+  "pickup": [
+    {
+      "id": "shop",
+      "town": "Your Town",
+      "stateName": "Your State",
+      "at": "at the shop in Your Town",
+      "atMine": "at my shop in Your Town",
+      "atOwner": "at Sam's shop in Your Town",
+      "when": "weekdays",
+      "whenAny": "any weekday",
+      "signForm": {
+        "title": "My shop in Your Town",
+        "detail": "Any weekday"
+      },
+      "carvingForm": {
+        "title": "Pick up at the shop",
+        "detail": "Your Town, weekdays"
+      },
+      "emailLabel": "the shop in Your Town (weekdays)"
+    }
+  ],
+  "payments": {
+    "depositPercent": 50,
+    "thanksCodeDollars": 5
+  },
+  "signs": {
+    "price": 150,
+    "includedLetters": 12,
+    "extraLetter": 10,
+    "maxLetters": 30,
+    "readyDays": 14,
+    "readyText": "within 2 weeks"
+  },
+  "gift": {
+    "minDollars": 25,
+    "maxDollars": 1000,
+    "amounts": [
+      50,
+      100,
+      150,
+      250
+    ],
+    "ogImage": "/photos/carvings/sample-bear-1200.jpg",
+    "ogAlt": "Sample photo: replace with a carving"
+  },
+  "catalog": "public/carvings.json",
+  "titleNames": {},
+  "photos": {
+    "logo": "/brand/logo.jpg",
+    "ogHome": {
+      "url": "/og/home.jpg",
+      "alt": "Sample photo: replace with the carver at work"
+    },
+    "homeHero": {
+      "alt": "Sample photo: replace with the carver at work",
+      "width": 1920,
+      "height": 1418
+    },
+    "about": {
+      "alt": "Sample photo: replace with a favorite carving"
+    },
+    "onSiteHero": {
+      "alt": "Sample photo: replace with an on-site carving",
+      "width": 1300,
+      "height": 1733
+    },
+    "onSiteOg": {
+      "alt": "Sample photo: replace with an on-site carving"
+    },
+    "onSiteCard": {
+      "alt": "Sample photo: replace with an on-site carving"
+    },
+    "signsHero": {
+      "alt": "Sample photo: replace with a carved sign",
+      "width": 1800,
+      "height": 1350,
+      "position": "center"
+    },
+    "signsOg": {
+      "alt": "Sample photo: replace with a carved sign"
+    },
+    "signsCard": {
+      "stack": [],
+      "alt": "Sample photo: replace with a carved sign"
+    },
+    "customHero": {
+      "alt": "Sample photo: replace with carvings for sale",
+      "width": 1131,
+      "height": 848
+    },
+    "customOg": {
+      "alt": "Sample photo: replace with carvings for sale"
+    },
+    "customCard": {
+      "alt": "Sample photo: replace with carvings for sale"
+    }
+  },
+  "copy": {
+    "homeTitle": "Chainsaw Carving in {location}",
+    "heroTitle": "Carved by hand, with a chainsaw.",
+    "heroText": "Custom sculptures, carved signs and on-site tree carvings. I travel about {travelHours} from {town} for the right tree. Bids are free.",
+    "servicesTitle": "Signs, standing trees, and pieces you take home.",
+    "carvingsCardTitle": "Carvings to order",
+    "carvingsCardText": "Pick a carving and a height, priced by the foot. Order online.",
+    "aboutTitle": "About the carver.",
+    "aboutText": "Write two or three true sentences here about how you started carving and what you like to carve.",
+    "aboutText2": "If you have a stump, a tree, or an idea for a carving, call me.",
+    "onSiteDescription": "On-site chainsaw carving of standing trees, stumps and storm-damaged trunks within about {travelHours} of {location}: {areaShort}. Send the trunk size, your idea and a photo for a free bid.",
+    "onSiteHeroText": "Anywhere within about {travelHours} of {town}. Send three things and I'll send prices for a few heights.",
+    "customDescription": "Order a chainsaw carving from {location}. Priced by the foot, half to order. Pickup or shipping for small pieces.",
+    "customIntro": "Carved from one log in {town} and sealed for outdoors.",
+    "customLead": "Pick a carving below, or tell me what you have in mind. If you have a picture or a size in mind, that is enough to start.",
+    "customPriceRule": "Something else in mind? Call or text {phone} and I'll price it.",
+    "signsLead": "I carve signs from my shop in {location}. Family names, farm names and welcome signs, cut into real wood.",
+    "returnPolicy": "Every carving is made to order, so there are no returns. If yours arrives damaged, send a photo and I will repair or replace it.",
+    "llmsSummary": "Custom chainsaw carving by {owner}, based in {location}: carved signs, on-site carvings of standing trees and stumps, and made-to-order sculptures. On-site work within about {travelHours} of {town}: {areaShort}. Free bids.",
+    "blogDescription": "Notes from {name} in {location}: carvings, sizes and prices, and how pickup and shipping work."
+  },
+  "onSite": {
+    "_note": "Words for on-site carving (only used while pages.onSite is on). steps: the numbered 'send me three things' cards on the home page. ideaPlaceholder: the grey example in the bid form's idea box. faq: the questions on /on-site/ (also given to Google). {placeholders} work here, including {areaLong}.",
+    "steps": [
+      {
+        "title": "Measure the trunk",
+        "text": "Wrap a tape around it about waist high. Around or across, in inches."
+      },
+      {
+        "title": "Tell me your idea",
+        "text": "An animal, a character, your family name. A few words is enough."
+      },
+      {
+        "title": "Send a photo or two",
+        "text": "The whole tree from a few steps back, and the trunk up close."
+      },
+      {
+        "title": "Get prices by height",
+        "text": "You get prices for a few heights and pick the one that fits."
+      }
+    ],
+    "ideaPlaceholder": "An animal on top, a character climbing the trunk, our family name…",
+    "faq": [
+      {
+        "q": "How far do you travel for on-site carving?",
+        "a": "I'm based in {location}, and travel about {travelHours} for on-site work. That covers {areaLong}."
+      },
+      {
+        "q": "What do you need from me for a bid?",
+        "a": "The size of the trunk (measure around it or across it, in inches), what you would like carved, and a photo of the tree. I send back prices for a few different heights. Bids are free."
+      },
+      {
+        "q": "How is an on-site carving priced?",
+        "a": "Height makes the biggest difference, so I quote a few heights for the same idea and you pick the one that fits your yard and budget."
+      },
+      {
+        "q": "Can you carve a storm-damaged tree or an old stump?",
+        "a": "Usually, yes. If the wood is solid, a damaged tree or a stump can become an animal, a sign or a one-of-a-kind sculpture. The photos help me check the wood."
+      }
+    ]
+  },
+  "extras": {
+    "_note": "The two paid paint extras a carving can offer: carvings with \"eagle\": true in public/carvings.json get them, priced by \"colored\" (color) and \"eagleWhite\" (accent) there. label: what the buyer sees and the invoice line; sub: small text under it (optional); short: the word in emails and order notes. An empty label = that extra is not offered. editorLabel: the tick box in the phone editor that turns them on for a carving.",
+    "editorLabel": "Offer the paint extras (painted in color, painted details)",
+    "color": {
+      "label": "Painted in color",
+      "sub": "Painted colors on the carving",
+      "short": "painted in color"
+    },
+    "accent": {
+      "label": "Painted details",
+      "sub": "",
+      "short": "painted details"
+    }
+  },
+  "seo": {
+    "keywords": [
+      "chainsaw carving",
+      "chainsaw carver near me",
+      "custom chainsaw signs",
+      "on-site tree carving",
+      "tree stump carving"
+    ],
+    "knowsAbout": [
+      "Chainsaw carving",
+      "Carving standing trees and stumps on site",
+      "Chainsaw-carved wooden signs"
+    ],
+    "indexNowKey": "",
+    "redirects": []
+  },
+  "server": {
+    "fromEmail": "hello@sawdustsites.com",
+    "secretsFile": "site-secrets.php",
+    "requestsDir": "site-requests",
+    "editorDir": "site-editor",
+    "smtpUser": "hello@sawdustsites.com",
+    "smtpPasswordFile": "sawdustsites.com/sawdust-mail.txt"
+  },
+  "editor": {
+    "mode": "pull",
+    "githubRepo": "mzungume12325-cell/sawdust-demo",
+    "branch": "main",
+    "deployKeySha256": ""
+  },
+  "files": null
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+# Snapshots of the live site (kept on the laptop, not in git)
+live-backup-*/
+# Photos made from photo-sources/editor on every build
+public/photos/carvings/e/
+# Server-only files (they live one folder above public_html, never in git)
+site-setup-code.txt
+site-setup-pending.json
+site-secrets.php

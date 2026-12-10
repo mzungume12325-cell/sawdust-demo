@@ -1,0 +1,46 @@
+{
+    "note": "Carving price list. Read by the order form (lib/carvings.ts) AND by carve-order.php, which bills from this file. Change prices here only. Prices are whole dollars; heights in feet, half feet allowed. A design with \"sizes\" sells only those heights at those set prices (perFoot is then unused), and \"setOff\" comes off once for every group of \"setSize\" different sizes in one order (all of its sizes when setSize is missing). \"eagle\": true offers the two paid paint extras named in carver.config.json \"extras\" (priced by \"colored\" and \"eagleWhite\" below). These two are SAMPLES: replace them with the carver's real carvings and prices.",
+    "designs": [
+        {
+            "slug": "sample-bear",
+            "name": "Sample bear",
+            "perFoot": 60,
+            "min": 1,
+            "max": 5,
+            "sign": "optional",
+            "eagle": false,
+            "painted": false,
+            "photo": "/photos/carvings/sample-bear-480.webp",
+            "alt": "Sample photo: replace with a carved bear",
+            "blurb": "A sample listing so the template has something to show. Replace it with a real carving, its price and a true description.",
+            "big": "/photos/carvings/sample-bear-1200.jpg"
+        },
+        {
+            "slug": "sample-owl",
+            "name": "Sample owl",
+            "perFoot": 40,
+            "min": 1,
+            "max": 3,
+            "sign": null,
+            "eagle": false,
+            "painted": false,
+            "photo": "/photos/carvings/sample-owl-480.webp",
+            "alt": "Sample photo: replace with a carved owl",
+            "blurb": "A second sample listing. Replace it with a real carving, its price and a true description.",
+            "big": "/photos/carvings/sample-owl-1200.jpg"
+        }
+    ],
+    "customWords": 20,
+    "colored": 20,
+    "eagleWhite": 20,
+    "shipNote": "Shipping per carving, by height (each ships in its own box). SAMPLE prices: replace with the carver's own, or set shipByHeight to [] and shipMaxFeet to 0 if they do not ship.",
+    "shipByHeight": [
+        { "upTo": 1, "price": 25 },
+        { "upTo": 1.5, "price": 35 },
+        { "upTo": 2, "price": 50 }
+    ],
+    "shipMaxFeet": 2,
+    "readyDays": 14,
+    "maxItems": 10,
+    "maxWords": 30
+}

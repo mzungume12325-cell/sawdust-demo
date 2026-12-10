@@ -1,0 +1,25 @@
+{
+  "note": "What the weekly helper (scripts/smart-weekly.mjs) is allowed to say about the business, on top of the price list in public/carvings.json. Every line here must come from the carver or from their live website. The helper is told to use nothing else, so add a fact here before expecting it in an article. business, owner, town, website and facebookPage are filled in from carver.config.json by scripts/apply-config.mjs.",
+  "business": "Sample Carver (Sawdust Sites demo)",
+  "owner": "Sam",
+  "town": "Your Town, Your State",
+  "website": "https://demo.sawdustsites.com",
+  "facebookPage": "https://www.facebook.com/lucachainsawcarving",
+  "facts": [
+    "Each carving is made to order and sealed for outdoors.",
+    "Pickup is at the shop in Your Town on weekdays."
+  ],
+  "pages": {
+    "order a carving": "/custom/",
+    "signs": "/signs/",
+    "on-site carving": "/on-site/",
+    "gift certificates": "/gift/",
+    "gallery": "/gallery/",
+    "shipping and returns": "/returns/",
+    "contact": "/contact/"
+  },
+  "localPlaces": [
+    "Your Town",
+    "Next Town"
+  ]
+}

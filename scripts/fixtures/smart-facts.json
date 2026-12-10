@@ -1,0 +1,16 @@
+{
+  "note": "Test facts for scripts/smart.test.mjs: a made-up business, not any real carver.",
+  "business": "Sample Carver",
+  "owner": "Sam",
+  "town": "Sampleton, Example State",
+  "website": "https://example.com",
+  "facebookPage": "",
+  "facts": [
+    "Each carving is made to order, carved from one log, and sealed for outdoors.",
+    "Half is paid to order on a Square invoice. The other half is due at pickup, or before it ships.",
+    "Pickup is at the shop in Sampleton on weekdays.",
+    "Highland cows: $45 off when a buyer orders 3 different sizes."
+  ],
+  "pages": { "order a carving": "/custom/", "contact": "/contact/" },
+  "localPlaces": ["Sampleton", "Testville"]
+}

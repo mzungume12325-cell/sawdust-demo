@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Brand colors (same names as the Figma "Brand" variables). This is the "rustic" theme (the default).
+   carver.config.json "theme" picks it: "clean" and "bold" below change the same names, so every page follows. */
+:root {
+  --ink: #17120e;
+  --char: #241b15;
+  --paper: #f6efe4;
+  --sawdust: #ebddc8;
+  --blaze: #c4501a; /* white text on it passes the 4.5:1 readability standard */
+  --blaze-deep: #a3410f; /* orange for small text on light backgrounds and hover */
+  --flame: #e8692a; /* bright orange for big numbers on dark backgrounds */
+  --pine: #2f4b37;
+  --grain: #cda56c;
+  --mute: #5c4a3c;
+}
+
+/* clean: light grey-green and slate, calm and modern; headings not in capitals. */
+[data-theme="clean"] {
+  --ink: #1c2326;
+  --char: #263034;
+  --paper: #f7f7f4;
+  --sawdust: #e6e9e3;
+  --blaze: #2f6b4f; /* white text on it passes 4.5:1 */
+  --blaze-deep: #245540;
+  --flame: #7fc8a0;
+  --pine: #2b4c66;
+  --grain: #b9cfc1;
+  --mute: #4f5b5e;
+}
+[data-theme="clean"] .display {
+  text-transform: none;
+  font-family: var(--font-dm), "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* bold: black, white and a strong red. */
+[data-theme="bold"] {
+  --ink: #111111;
+  --char: #1d1d1d;
+  --paper: #fafafa;
+  --sawdust: #f0e9df;
+  --blaze: #b3261e; /* white text on it passes 4.5:1 */
+  --blaze-deep: #8f1d17;
+  --flame: #ff5a4a;
+  --pine: #1f3a5f;
+  --grain: #f2c14e;
+  --mute: #4a4a4a;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-char: var(--char);
+  --color-paper: var(--paper);
+  --color-sawdust: var(--sawdust);
+  --color-blaze: var(--blaze);
+  --color-blaze-deep: var(--blaze-deep);
+  --color-flame: var(--flame);
+  --color-pine: var(--pine);
+  --color-grain: var(--grain);
+  --color-mute: var(--mute);
+  --font-sans: var(--font-dm), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-dm), "Segoe UI", system-ui, sans-serif;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--blaze);
+}
+
+/* Big carved-sign headings */
+.display {
+  font-family: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+/* Masonry-style columns for the gallery page */
+.gallery-mosaic {
+  columns: 2;
+  column-gap: 0.6rem;
+}
+@media (min-width: 768px) {
+  .gallery-mosaic {
+    columns: 3;
+    column-gap: 0.85rem;
+  }
+}
+@media (min-width: 1280px) {
+  .gallery-mosaic {
+    columns: 4;
+  }
+}
+.gallery-mosaic figure {
+  break-inside: avoid;
+  margin-bottom: 0.6rem;
+}
+@media (min-width: 768px) {
+  .gallery-mosaic figure {
+    margin-bottom: 0.85rem;
+  }
+}
+
+/* Scroll effects (components/ScrollFx.tsx). The classes are added by the script, so nothing is hidden without it. */
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  background: var(--flame);
+  transform-origin: left;
+  transform: scaleX(var(--fx-page, 0));
+  pointer-events: none;
+}
+.fx-on .fx {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.7s ease var(--fx-d, 0ms), translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms), scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms);
+}
+.fx-on img.fx,
+.fx-on figure.fx {
+  translate: none;
+  scale: 0.95;
+}
+.fx-on h2.fx {
+  translate: -28px 0;
+}
+.fx-on .fx.fx-in {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+}
+.fx-on .fx-hero {
+  scale: calc(1 + var(--fx-top, 0) * 0.1);
+  transform-origin: center 30%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-progress {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
