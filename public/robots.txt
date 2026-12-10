@@ -1,9 +1,2 @@
-User-Agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-Disallow: /edit/
-Disallow: /edit-api.php
-Disallow: /smart-hit.php
-
-Host: https://demo.sawdustsites.com
-Sitemap: https://demo.sawdustsites.com/sitemap.xml
+User-agent: *
+Disallow: /

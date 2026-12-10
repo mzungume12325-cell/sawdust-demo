@@ -198,6 +198,8 @@ if (!defined('CARVER')) define('CARVER', ${php(data)});
 }
 
 function robots(c) {
+  // seo.noindex: a demo or not-yet-launched site that search engines must not list.
+  if (c.seo?.noindex === true) return "User-agent: *\nDisallow: /\n";
   return `User-Agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
@@ -211,6 +213,7 @@ Sitemap: https://${c.domain}/sitemap.xml
 }
 
 function htaccess(c) {
+  const noindexHeader = c.seo?.noindex === true ? '# seo.noindex: keep this site out of search engines.\nHeader set X-Robots-Tag "noindex, nofollow"\n\n' : "";
   const host = c.domain.replace(/\./g, "\\.");
   const rules = [...(c.seo.redirects ?? [])];
   // /carvings/ has no page of its own (only /carvings/<slug>/), so it would be a 403: send it to the page that lists
@@ -222,7 +225,7 @@ function htaccess(c) {
     .filter(([k]) => !c.pages?.[k])
     .map(([, dir]) => `RewriteRule ^${dir}(/.*)?$ - [R=404,L]`)
     .join("\n");
-  return `DirectoryIndex index.html
+  return `${noindexHeader}DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>

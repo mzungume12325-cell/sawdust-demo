@@ -249,7 +249,8 @@
       "Chainsaw-carved wooden signs"
     ],
     "indexNowKey": "",
-    "redirects": []
+    "redirects": [],
+    "noindex": true
   },
   "server": {
     "fromEmail": "hello@sawdustsites.com",
